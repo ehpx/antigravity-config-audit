@@ -182,6 +182,8 @@ Use the appropriate activation mode:
 - `model_decision`
 - `manual`
 
+Global rule files must follow the exact Antigravity rule frontmatter format defined in Section C below.
+
 Prefer conditional activation over always-on rules where appropriate.
 
 Place genuinely reusable workflows in:
@@ -217,9 +219,26 @@ Place repository-specific rules in:
 
 Keep the directory flat unless a discovery manifest is genuinely necessary.
 
-Every rule file must have valid YAML frontmatter and an appropriate trigger.
+Every rule file must have valid YAML frontmatter with `trigger` set to one of `always_on`, `glob`, `model_decision`, or `manual`.
 
 Use `glob` for file-specific conventions, `model_decision` for semantic or cross-cutting domain guidance, `always_on` only for essential persistent constraints, and `manual` for optional checklists.
+
+For `trigger: glob`:
+- `globs` **must** be a single quoted YAML scalar string with comma-separated patterns (for example, `globs: "src/app/api/**, src/lib/ai/**"`).
+- **Never** use a YAML block sequence (`globs:\n  - ...`) or flow array (`globs: [...]`), as Antigravity fails to load rules whose `globs` field is a list.
+- Always quote the `globs` value so patterns starting with `*` (such as `"*.tsx"`) are not parsed as YAML aliases.
+
+Example valid `trigger: glob` frontmatter:
+
+```yaml
+---
+trigger: glob
+globs: "src/app/api/**, src/lib/ai/**, src/lib/gcp/**"
+description: Backend API route, AI orchestration, and persistence conventions
+---
+```
+
+For `trigger: model_decision`, include a concise `description`.
 
 Keep individual rules preferably under 30 lines.
 
@@ -301,7 +320,10 @@ If a conflict or dependency cannot be resolved confidently, preserve the origina
 Validate the final configuration:
 
 1. Confirm all required files exist in their intended locations.
-2. Validate YAML frontmatter and supported activation triggers.
+2. Validate Antigravity rule frontmatter schema (not just generic YAML syntax) for both `~/.gemini/config/rules/*.md` and `.agents/rules/*.md`:
+   - Confirm `trigger` is one of `always_on`, `glob`, `model_decision`, or `manual`.
+   - Confirm every `trigger: glob` rule defines `globs` as a single quoted string (comma-separated for multiple patterns), and fail validation if `globs` is a YAML list/array or an unquoted pattern starting with `*`.
+   - Confirm every `trigger: model_decision` rule includes a non-empty `description`.
 3. Validate JSON manifests and registered paths.
 4. Confirm there are no missing references.
 5. Check for duplicate or contradictory instructions.
