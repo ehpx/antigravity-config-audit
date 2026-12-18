@@ -33,7 +33,8 @@ The full procedure is in [`MASTER-AUDIT.md`](MASTER-AUDIT.md). Review it before 
 | Template | Destination |
 | --- | --- |
 | `template/AGENTS.md` | `~/.gemini/AGENTS.md` |
-| `template/SKILL.md` | `~/.gemini/config/skills/deliver-feature/SKILL.md` |
+| `template/deliver-feature/SKILL.md` | `~/.gemini/config/skills/deliver-feature/SKILL.md` |
+| `template/slice-to-progress/SKILL.md` | `~/.gemini/config/skills/slice-to-progress/SKILL.md` |
 
 The installer uses Bash and standard system utilities; it does not install Antigravity or the optional audit tools, and it does not run an audit.
 
@@ -53,7 +54,7 @@ Examples:
 
 - [`projects.txt`](projects.txt): one repository root per line; blank lines and lines beginning with `#` are ignored.
 - [`MASTER-AUDIT.md`](MASTER-AUDIT.md): audit scope, safety requirements, validation, and report format.
-- [`template/`](template/): starter global `AGENTS.md` and on-demand `deliver-feature` skill.
+- [`template/`](template/): starter global `AGENTS.md` and on-demand `deliver-feature` and `slice-to-progress` skills.
 - `backups/<timestamp>/`: reversible copies made during an audit or by the installer. Ignored by Git.
 - `reports/<timestamp>/`: global and per-repository audit reports. Ignored by Git.
 

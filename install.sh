@@ -133,9 +133,13 @@ install_file \
   "$HOME/.gemini/AGENTS.md" \
   ".gemini/AGENTS.md"
 install_file \
-  "$SCRIPT_DIR/template/SKILL.md" \
+  "$SCRIPT_DIR/template/deliver-feature/SKILL.md" \
   "$HOME/.gemini/config/skills/deliver-feature/SKILL.md" \
   ".gemini/config/skills/deliver-feature/SKILL.md"
+install_file \
+  "$SCRIPT_DIR/template/slice-to-progress/SKILL.md" \
+  "$HOME/.gemini/config/skills/slice-to-progress/SKILL.md" \
+  ".gemini/config/skills/slice-to-progress/SKILL.md"
 
 if [[ "$DRY_RUN" -eq 1 ]]; then
   printf 'Dry run complete.\n'
