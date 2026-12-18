@@ -74,6 +74,13 @@ brew install repomix rtk ripgrep fd jq
 - `repomix`: structural summaries for large modules.
 - `rtk`: reduce noise in supported shell commands.
 
+Make sure to have `rtk` enabled for Antigravity:
+
+```sh
+rtk init -g --agent antigravity # Option 1: System Wide
+rtk init --agent antigravity    # Option 2: Per Workspace
+```
+
 The audit instructions tell the agent to fall back when a preferred tool is unavailable.
 
 ## License
